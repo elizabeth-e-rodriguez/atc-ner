@@ -1,0 +1,15 @@
+# ATCO2 dataset
+data/
+
+# Trained models
+models/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.DS_Store

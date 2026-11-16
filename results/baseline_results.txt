@@ -1,0 +1,59 @@
+ATCO2 Rule-Based Baseline
+-------------------------
+Test examples: 88
+
+Overall Results
+-------------------------
+Precision: 0.2805
+Recall:    0.2480
+F1 Score:  0.2633
+
+Entity-Level Results
+-------------------------
+              precision    recall  f1-score   support
+
+    CALLSIGN     0.5581    0.3243    0.4103        74
+     COMMAND     0.3953    0.2152    0.2787        79
+       VALUE     0.1556    0.2165    0.1810        97
+
+   micro avg     0.2805    0.2480    0.2633       250
+   macro avg     0.3697    0.2520    0.2900       250
+weighted avg     0.3505    0.2480    0.2797       250
+
+
+Example Predictions
+-------------------------
+
+Heli                 true=B-CALLSIGN      pred=O
+Charlie              true=I-CALLSIGN      pred=B-CALLSIGN
+Zulu                 true=I-CALLSIGN      pred=I-CALLSIGN
+next                 true=O               pred=O
+report               true=B-COMMAND       pred=B-COMMAND
+zulu                 true=B-VALUE         pred=I-COMMAND
+one                  true=I-VALUE         pred=B-VALUE
+local                true=O               pred=O
+traffic              true=O               pred=O
+helicopter           true=O               pred=O
+on                   true=O               pred=O
+hook                 true=O               pred=O
+mission              true=O               pred=O
+over                 true=O               pred=O
+Chalet               true=O               pred=O
+
+[NE-French]a         true=O               pred=O
+toute[/NE]           true=O               pred=O
+Three                true=B-CALLSIGN      pred=B-VALUE
+Five                 true=I-CALLSIGN      pred=I-VALUE
+Five                 true=I-CALLSIGN      pred=I-VALUE
+
+read                 true=B-COMMAND       pred=O
+back                 true=I-COMMAND       pred=O
+correct              true=I-COMMAND       pred=O
+startup              true=I-COMMAND       pred=O
+is                   true=I-COMMAND       pred=O
+approved             true=I-COMMAND       pred=O
+QNH                  true=O               pred=O
+one                  true=B-VALUE         pred=B-VALUE
+zero                 true=I-VALUE         pred=I-VALUE
+one                  true=I-VALUE         pred=I-VALUE
+four                 true=I-VALUE         pred=I-VALUE

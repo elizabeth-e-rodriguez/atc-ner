@@ -1,0 +1,16 @@
+DistilBERT ATCO2 NER Results
+===========================
+
+Precision: 0.7154
+Recall: 0.7440
+F1 Score: 0.7294
+
+              precision    recall  f1-score   support
+
+    CALLSIGN     0.8816    0.9054    0.8933        74
+     COMMAND     0.6506    0.6835    0.6667        79
+       VALUE     0.6436    0.6701    0.6566        97
+
+   micro avg     0.7154    0.7440    0.7294       250
+   macro avg     0.7252    0.7530    0.7389       250
+weighted avg     0.7162    0.7440    0.7298       250

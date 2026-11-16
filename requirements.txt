@@ -1,0 +1,7 @@
+numpy
+scikit-learn
+seqeval==1.2.2
+torch
+transformers
+datasets
+accelerate

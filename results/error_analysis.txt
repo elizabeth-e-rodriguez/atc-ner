@@ -1,0 +1,145 @@
+DistilBERT ATCO2 Error Analysis
+================================
+
+Test sentences: 88
+Sentences containing errors: 50
+
+Errors by gold entity:
+VALUE: 59
+COMMAND: 20
+CALLSIGN: 12
+
+Most common label confusions:
+O -> I-COMMAND: 13
+I-VALUE -> B-VALUE: 10
+O -> B-COMMAND: 9
+B-VALUE -> I-VALUE: 9
+I-VALUE -> O: 9
+O -> I-VALUE: 8
+B-COMMAND -> O: 8
+O -> B-VALUE: 8
+B-VALUE -> O: 7
+I-VALUE -> I-CALLSIGN: 7
+
+
+Example Errors
+==============
+
+Example 1
+Sentence: Heli Charlie Zulu next report zulu one local traffic helicopter on hook mission over Chalet
+  next: gold=O, predicted=B-COMMAND
+  hook: gold=O, predicted=I-VALUE
+  mission: gold=O, predicted=I-VALUE
+  over: gold=O, predicted=I-VALUE
+  Chalet: gold=O, predicted=I-VALUE
+
+Example 2
+Sentence: read back correct startup is approved QNH one zero one four
+  read: gold=B-COMMAND, predicted=O
+
+Example 3
+Sentence: Sion Tower at departure echo two for turn bravo papa zulu
+  at: gold=B-VALUE, predicted=O
+  echo: gold=B-COMMAND, predicted=I-VALUE
+  two: gold=B-VALUE, predicted=I-VALUE
+  turn: gold=B-COMMAND, predicted=B-VALUE
+  bravo: gold=B-VALUE, predicted=I-VALUE
+  papa: gold=I-VALUE, predicted=I-CALLSIGN
+  zulu: gold=I-VALUE, predicted=I-CALLSIGN
+
+Example 4
+Sentence: Hotel Golf Oscar make left hand circuit is approved runway one four
+  left: gold=B-VALUE, predicted=I-COMMAND
+  hand: gold=I-VALUE, predicted=I-COMMAND
+  circuit: gold=I-VALUE, predicted=I-COMMAND
+  is: gold=B-COMMAND, predicted=I-COMMAND
+
+Example 5
+Sentence: are cleared to land runway two four CSA One Delta Zulu
+  are: gold=O, predicted=B-COMMAND
+
+Example 6
+Sentence: Ruzyne tower Trans Europe Four Two One [Ne Czech] dobrý večer [/Ne] establish localizer two four
+  localizer: gold=O, predicted=B-VALUE
+
+Example 7
+Sentence: departure own discretion two five next zero seven sorry for leaving Heli Hotel Yankee
+  next: gold=I-VALUE, predicted=B-VALUE
+  leaving: gold=O, predicted=I-COMMAND
+
+Example 8
+Sentence: Oscar Kilo Tango Oscar Papa proceed direct Lanux
+  direct: gold=B-VALUE, predicted=I-COMMAND
+  Lanux: gold=I-VALUE, predicted=B-VALUE
+
+Example 9
+Sentence: say again the departure we for us
+  say: gold=B-COMMAND, predicted=O
+  again: gold=I-COMMAND, predicted=O
+
+Example 10
+Sentence: roger just traffic is on your eleven o'clock one mile
+  on: gold=B-VALUE, predicted=O
+  your: gold=I-VALUE, predicted=B-VALUE
+
+Example 11
+Sentence: Foxtrot Lima Delta hold position and make your run up at your present position QNH one zero one five
+  at: gold=B-VALUE, predicted=I-COMMAND
+  your: gold=I-VALUE, predicted=I-COMMAND
+
+Example 12
+Sentence: Europa Nine Four Kilo Mike contact ground one two one decimal nine zero five good bye
+  ground: gold=O, predicted=B-VALUE
+
+Example 13
+Sentence: Hotel Bravo Whiskey Zulu Hotel Sion Tower report
+  Hotel: gold=I-CALLSIGN, predicted=O
+
+Example 14
+Sentence: Sunturk Niner Four Seven tower taxiway Juliett cross runway two eight contact apron one two one decimal seven five five bye
+  runway: gold=I-COMMAND, predicted=B-VALUE
+  two: gold=B-VALUE, predicted=I-VALUE
+  five: gold=O, predicted=I-VALUE
+
+Example 15
+Sentence: landing on my discretion Three Four Two Six
+  Three: gold=B-CALLSIGN, predicted=B-VALUE
+  Four: gold=I-CALLSIGN, predicted=I-VALUE
+  Two: gold=I-CALLSIGN, predicted=I-VALUE
+  Six: gold=I-CALLSIGN, predicted=I-VALUE
+
+Example 16
+Sentence: okay copy thank you
+  copy: gold=B-COMMAND, predicted=O
+
+Example 17
+Sentence: Hotel Hotel Victor taxi is approved thank you sir [NE-French]bonne soiree[/NE]
+  taxi: gold=B-COMMAND, predicted=O
+
+Example 18
+Sentence: Oskar Kilo Whiskey November Lima information exprite vacating via bravo and taxi to foxtrot bravo affirm
+  exprite: gold=O, predicted=B-COMMAND
+  vacating: gold=O, predicted=I-COMMAND
+  via: gold=O, predicted=I-COMMAND
+  bravo: gold=O, predicted=I-VALUE
+  foxtrot: gold=B-VALUE, predicted=I-VALUE
+  affirm: gold=O, predicted=B-COMMAND
+
+Example 19
+Sentence: Hotel Golf November Zimi is not available anymore romeo eight two is now active [hes] do you want to proceed to Sava instead
+  not: gold=B-COMMAND, predicted=O
+  available: gold=I-COMMAND, predicted=O
+  romeo: gold=B-VALUE, predicted=B-CALLSIGN
+  eight: gold=I-VALUE, predicted=I-CALLSIGN
+  two: gold=I-VALUE, predicted=I-CALLSIGN
+  now: gold=B-COMMAND, predicted=O
+  active: gold=I-COMMAND, predicted=O
+  to: gold=O, predicted=I-COMMAND
+  proceed: gold=O, predicted=I-COMMAND
+  to: gold=O, predicted=I-COMMAND
+  Sava: gold=O, predicted=B-VALUE
+
+Example 20
+Sentence: runway [hes] three one clear to land Tatra Six One Three
+  runway: gold=B-VALUE, predicted=O
+  [hes]: gold=I-VALUE, predicted=O
