@@ -1,0 +1,139 @@
+DistilBERT ATCO2 Error Analysis
+================================
+
+Test sentences: 175
+Sentences containing errors: 107
+
+Errors by gold entity:
+VALUE: 137
+COMMAND: 69
+CALLSIGN: 31
+
+Most common label confusions:
+I-VALUE -> B-VALUE: 37
+B-VALUE -> I-VALUE: 23
+B-VALUE -> I-COMMAND: 19
+O -> I-COMMAND: 19
+B-COMMAND -> O: 18
+O -> B-COMMAND: 14
+B-VALUE -> O: 14
+I-CALLSIGN -> I-VALUE: 13
+I-VALUE -> O: 13
+B-COMMAND -> I-COMMAND: 12
+
+
+Example Errors
+==============
+
+Example 1
+Sentence: sydney tower good afternoon fedex seventy seven heavy inbound ils runway one six right
+  ils: gold=I-COMMAND, predicted=B-COMMAND
+
+Example 2
+Sentence: hotel papa mike report downwind runway two five
+  downwind: gold=O, predicted=B-VALUE
+  runway: gold=B-VALUE, predicted=I-VALUE
+
+Example 3
+Sentence: hotel echo x-ray final two five for touch and go
+  for: gold=I-VALUE, predicted=B-COMMAND
+  touch: gold=B-COMMAND, predicted=I-COMMAND
+
+Example 4
+Sentence: cleared to land runway one six right call us seventy two twenty one
+  us: gold=B-VALUE, predicted=I-COMMAND
+  seventy: gold=I-VALUE, predicted=B-VALUE
+
+Example 5
+Sentence: tower united twenty twelve is just outside [hes] gala for one six right
+  for: gold=O, predicted=I-VALUE
+
+Example 6
+Sentence: squawk seven thousand good bye oscar kilo charlie alfa papa
+  squawk: gold=O, predicted=B-COMMAND
+
+Example 7
+Sentence: november alpha sierra wind two five zero degrees nine knots runway two five cleared for takeoff report one three thousand feet climbing
+  report: gold=B-COMMAND, predicted=I-COMMAND
+
+Example 8
+Sentence: startup push back approved position to foxtrot squawk four four zero seven eurotrans one three juliett
+  position: gold=B-VALUE, predicted=O
+
+Example 9
+Sentence: swiss two one eight romeo can we vacate via hotel two
+  via: gold=B-VALUE, predicted=I-COMMAND
+  hotel: gold=I-VALUE, predicted=B-VALUE
+
+Example 10
+Sentence: number two looking out for number one hotel hotel
+  looking: gold=O, predicted=B-COMMAND
+  out: gold=O, predicted=I-COMMAND
+  for: gold=O, predicted=I-COMMAND
+  number: gold=O, predicted=B-VALUE
+  one: gold=O, predicted=I-VALUE
+  hotel: gold=O, predicted=B-CALLSIGN
+  hotel: gold=O, predicted=I-CALLSIGN
+
+Example 11
+Sentence: taxiway juliett cross runway two eight after crossing one two one seven five five turkish six foxtrot lima
+  taxiway: gold=B-VALUE, predicted=B-COMMAND
+  after: gold=I-VALUE, predicted=B-VALUE
+  crossing: gold=B-COMMAND, predicted=I-COMMAND
+  five: gold=I-VALUE, predicted=I-CALLSIGN
+
+Example 12
+Sentence: (-er) four seven on juliett
+  four: gold=B-CALLSIGN, predicted=B-VALUE
+  seven: gold=I-CALLSIGN, predicted=I-VALUE
+
+Example 13
+Sentence: runway one six right cleared to land qantas seventy seven zero one
+  seventy: gold=I-CALLSIGN, predicted=I-VALUE
+  seven: gold=I-CALLSIGN, predicted=I-VALUE
+  zero: gold=I-CALLSIGN, predicted=I-VALUE
+  one: gold=I-CALLSIGN, predicted=I-VALUE
+
+Example 14
+Sentence: say again the departure we for us
+  say: gold=B-COMMAND, predicted=O
+  again: gold=I-COMMAND, predicted=O
+
+Example 15
+Sentence: bern tower hello again hotel bravo kilo golf november [noise] zulu five thousand feet descending information charlie for landing by route zulu
+  five: gold=I-VALUE, predicted=B-VALUE
+  information: gold=O, predicted=I-COMMAND
+  charlie: gold=O, predicted=B-VALUE
+  landing: gold=B-COMMAND, predicted=I-COMMAND
+  by: gold=I-COMMAND, predicted=O
+  route: gold=B-VALUE, predicted=I-VALUE
+
+Example 16
+Sentence: ready to touchdown [xt]
+  touchdown: gold=I-COMMAND, predicted=B-VALUE
+
+Example 17
+Sentence: sydney tower evening qantas seventy seven zero one now at three international
+  qantas: gold=B-CALLSIGN, predicted=O
+  three: gold=I-VALUE, predicted=B-VALUE
+
+Example 18
+Sentence: sunturk quebec sierra descend to flight level seven zero expect clearance four airwork about three miles before oskup
+  descend: gold=I-CALLSIGN, predicted=B-COMMAND
+  to: gold=I-CALLSIGN, predicted=I-COMMAND
+  four: gold=B-VALUE, predicted=I-VALUE
+  about: gold=B-VALUE, predicted=O
+  three: gold=I-VALUE, predicted=B-VALUE
+  oskup: gold=I-VALUE, predicted=O
+
+Example 19
+Sentence: hotel golf papa unknown vfr traffic a helicopter at your eleven o'clock position two miles same altitude opposite direction
+  at: gold=B-VALUE, predicted=O
+  your: gold=I-VALUE, predicted=B-VALUE
+  same: gold=B-VALUE, predicted=I-VALUE
+  opposite: gold=B-VALUE, predicted=I-VALUE
+
+Example 20
+Sentence: hotel foxtrot oscar echo one at six thousand feet
+  echo: gold=I-CALLSIGN, predicted=B-COMMAND
+  six: gold=I-VALUE, predicted=B-VALUE

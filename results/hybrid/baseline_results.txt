@@ -1,0 +1,58 @@
+ATCO2 Rule-Based Baseline (hybrid)
+Dataset path: hybrid_data/test.jsonl
+-------------------------
+Test examples: 175
+
+Overall Results
+-------------------------
+Precision: 0.3634
+Recall:    0.3248
+F1 Score:  0.3430
+
+Entity-Level Results
+-------------------------
+              precision    recall  f1-score   support
+
+    CALLSIGN     0.7629    0.4805    0.5896       154
+     COMMAND     0.4536    0.2699    0.3385       163
+       VALUE     0.2014    0.2588    0.2265       228
+
+   micro avg     0.3634    0.3248    0.3430       545
+   macro avg     0.4726    0.3364    0.3849       545
+weighted avg     0.4355    0.3248    0.3626       545
+
+
+Example Predictions
+-------------------------
+
+heli                 true=B-CALLSIGN      pred=O
+oscar                true=I-CALLSIGN      pred=B-CALLSIGN
+zulu                 true=I-CALLSIGN      pred=I-CALLSIGN
+frequency            true=B-COMMAND       pred=B-VALUE
+change               true=I-COMMAND       pred=O
+approved             true=I-COMMAND       pred=O
+[ne-german]schone[/ne] true=O               pred=O
+
+sydney               true=O               pred=O
+tower                true=O               pred=O
+good                 true=O               pred=O
+afternoon            true=O               pred=O
+fedex                true=B-CALLSIGN      pred=O
+seventy              true=I-CALLSIGN      pred=O
+seven                true=I-CALLSIGN      pred=B-VALUE
+heavy                true=I-CALLSIGN      pred=O
+inbound              true=B-COMMAND       pred=O
+ils                  true=I-COMMAND       pred=O
+runway               true=B-VALUE         pred=B-VALUE
+one                  true=I-VALUE         pred=I-VALUE
+six                  true=I-VALUE         pred=I-VALUE
+right                true=I-VALUE         pred=O
+
+hotel                true=B-CALLSIGN      pred=B-CALLSIGN
+papa                 true=I-CALLSIGN      pred=I-CALLSIGN
+mike                 true=I-CALLSIGN      pred=I-CALLSIGN
+report               true=B-COMMAND       pred=B-COMMAND
+downwind             true=O               pred=I-COMMAND
+runway               true=B-VALUE         pred=B-VALUE
+two                  true=I-VALUE         pred=I-VALUE
+five                 true=I-VALUE         pred=I-VALUE
