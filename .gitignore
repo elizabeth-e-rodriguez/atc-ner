@@ -13,3 +13,10 @@ venv/
 # IDE / OS
 .vscode/
 .DS_Store
+
+models/
+data/
+__pycache__/
+.venv/
+*.zip
+*.pyc

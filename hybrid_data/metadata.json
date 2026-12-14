@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "train": {
+      "synthetic": 9123,
+      "atco2": 570
+    },
+    "validation": {
+      "atco2": 132
+    },
+    "test": {
+      "atco2": 175
+    }
+  },
+  "labels": [
+    "O",
+    "B-CALLSIGN",
+    "I-CALLSIGN",
+    "B-COMMAND",
+    "I-COMMAND",
+    "B-VALUE",
+    "I-VALUE"
+  ],
+  "seed": 42
+}
