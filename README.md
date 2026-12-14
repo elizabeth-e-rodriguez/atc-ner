@@ -526,12 +526,6 @@ This project is intended for research and educational purposes only. It is not d
 
 ChatGPT was used to assist with generating synthetic ATC utterances and their corresponding BIO annotations for the hybrid dataset. It was also used to support code development, debugging, technical explanations, and report preparation.
 
-
-## Contributors
-
-- **Elizabeth Rodriguez** - Data preprocessing, DistilBERT implementation, model training, evaluation, error analysis, and report preparation.
-- **Arushi Tewari** - Rule-based baseline development, hybrid dataset preparation, and hybrid model implementation.
-
 ## References
 
 - ATCO2 Project. *ATCO2 Air Traffic Control Communications Dataset.*
