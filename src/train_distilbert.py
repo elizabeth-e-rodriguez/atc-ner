@@ -1,8 +1,8 @@
 import json
 import os
-
 import numpy as np
 import torch
+import argparse
 
 from datasets import Dataset
 from seqeval.metrics import (
@@ -22,12 +22,28 @@ from transformers import (
 
 MODEL_NAME = "distilbert-base-uncased"
 
-TRAIN_FILE = "data/processed/train.jsonl"
-VALIDATION_FILE = "data/processed/validation.jsonl"
-TEST_FILE = "data/processed/test.jsonl"
+parser = argparse.ArgumentParser()
 
-OUTPUT_DIR = "models/distilbert-atc-ner"
-RESULTS_DIR = "results"
+parser.add_argument(
+    "--dataset",
+    choices=["original", "real-only", "hybrid"],
+    default="original"
+)
+
+args = parser.parse_args()
+
+if args.dataset == "original":
+    DATA_DIR = "data/processed"
+    OUTPUT_DIR = "models/distilbert-atc-ner"
+else:
+    DATA_DIR = "hybrid_data"
+    OUTPUT_DIR = f"models/distilbert-atc-ner-{args.dataset}"
+
+TRAIN_FILE = f"{DATA_DIR}/train.jsonl"
+VALIDATION_FILE = f"{DATA_DIR}/validation.jsonl"
+TEST_FILE = f"{DATA_DIR}/test.jsonl"
+
+RESULTS_DIR = f"results/{args.dataset}"
 
 
 LABEL_LIST = [
@@ -64,6 +80,15 @@ def load_jsonl(path):
 def prepare_dataset(path):
     data = load_jsonl(path)
 
+    if args.dataset == "real-only":
+        data = [
+            example for example in data
+            if example.get("source") == "atco2"
+        ]
+
+    if not data:
+        raise ValueError(f"No examples found in {path}")
+
     return Dataset.from_dict({
         "tokens": [
             example["tokens"]
@@ -79,7 +104,10 @@ def prepare_dataset(path):
     })
 
 
-print("Loading ATCO2 data...")
+print(f"Loading {args.dataset} dataset...")
+print(f"Training file: {TRAIN_FILE}")
+print(f"Validation file: {VALIDATION_FILE}")
+print(f"Testing file: {TEST_FILE}")
 
 train_dataset = prepare_dataset(TRAIN_FILE)
 validation_dataset = prepare_dataset(VALIDATION_FILE)

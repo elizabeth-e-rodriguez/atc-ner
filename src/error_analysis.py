@@ -1,7 +1,7 @@
 import json
 import os
 from collections import Counter
-
+import argparse
 import numpy as np
 import torch
 from datasets import Dataset
@@ -13,9 +13,24 @@ from transformers import (
     TrainingArguments,
 )
 
-MODEL_DIR = "models/distilbert-atc-ner"
-TEST_FILE = "data/processed/test.jsonl"
-OUTPUT_FILE = "results/error_analysis.txt"
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+    "--dataset",
+    choices=["original", "real-only", "hybrid"],
+    default="original"
+)
+
+args = parser.parse_args()
+
+if args.dataset == "original":
+    MODEL_DIR = "models/distilbert-atc-ner"
+    TEST_FILE = "data/processed/test.jsonl"
+else:
+    MODEL_DIR = f"models/distilbert-atc-ner-{args.dataset}"
+    TEST_FILE = "hybrid_data/test.jsonl"
+
+OUTPUT_FILE = f"results/{args.dataset}/error_analysis.txt"
 
 LABEL_LIST = [
     "O",
@@ -284,7 +299,10 @@ for (gold, predicted), count in (
 # Save examples
 # ---------------------------------------
 
-os.makedirs("results", exist_ok=True)
+os.makedirs(
+    os.path.dirname(OUTPUT_FILE),
+    exist_ok=True
+)
 
 with open(
     OUTPUT_FILE,

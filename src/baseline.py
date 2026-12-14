@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import argparse
 
 from seqeval.metrics import (
     classification_report,
@@ -9,7 +10,20 @@ from seqeval.metrics import (
     f1_score
 )
 
-TEST_FILE = "data/processed/test.jsonl"
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+    "--dataset",
+    choices=["original", "real-only", "hybrid"],
+    default="original"
+)
+
+args = parser.parse_args()
+
+if args.dataset in ["hybrid", "real-only"]:
+    TEST_FILE = "hybrid_data/test.jsonl"
+else:
+    TEST_FILE = "data/processed/test.jsonl"
 
 
 # Common ATC command words
@@ -260,7 +274,8 @@ def main():
         true_labels.append(gold)
         predicted_labels.append(prediction)
 
-    print("ATCO2 Rule-Based Baseline")
+    print(f"ATCO2 Rule-Based Baseline ({args.dataset})")
+    print(f"Dataset path: {TEST_FILE}")
     print("-------------------------")
     print(f"Test examples: {len(test_data)}")
 
